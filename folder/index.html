@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>I’m Sorry, My Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Lily drawing, reused everywhere with <use href="#lily"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="pg" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#cf93a2"/><stop offset=".35" stop-color="#e6b9c4"/><stop offset=".8" stop-color="#f6dde2"/><stop offset="1" stop-color="#fdf1f3"/></radialGradient>
+  <symbol id="lily" viewBox="0 0 200 210"><g transform="translate(100 105)">
+    <g fill="url(#pg)" stroke="#d3a0ad" stroke-width=".8" stroke-linejoin="round">
+      <path d="M0 0C-30-26-28-72 0-100C28-72 30-26 0 0Z" transform="rotate(180)" opacity=".8"/>
+      <path d="M0 0C-30-26-28-72 0-100C28-72 30-26 0 0Z" transform="rotate(-120)" opacity=".8"/>
+      <path d="M0 0C-30-26-28-72 0-100C28-72 30-26 0 0Z" transform="rotate(120)" opacity=".8"/>
+      <path d="M0 0C-32-26-30-72 0-100C30-72 32-26 0 0Z"/>
+      <path d="M0 0C-32-26-30-72 0-100C30-72 32-26 0 0Z" transform="rotate(-60)"/>
+      <path d="M0 0C-32-26-30-72 0-100C30-72 32-26 0 0Z" transform="rotate(60)"/>
+    </g>
+    <g stroke="#c98a9b" stroke-opacity=".55" stroke-width=".8" fill="none"><path d="M0 0V-84"/><path d="M0 0L-42-72"/><path d="M0 0L42-72"/></g>
+    <g fill="#b9738a" fill-opacity=".5"><circle cx="-5" cy="-22" r="1.2"/><circle cx="6" cy="-30" r="1.2"/><circle cx="-8" cy="-38" r="1"/><circle cx="4" cy="-46" r="1"/><circle cx="-24" cy="-26" r="1.1"/><circle cx="26" cy="-24" r="1.1"/><circle cx="-30" cy="-38" r="1"/><circle cx="30" cy="-36" r="1"/></g>
+    <g stroke="#b3b79f" stroke-width="1.4" fill="none"><path d="M0 0C-6-24-14-40-20-52"/><path d="M0 0C0-26 2-42 3-58"/><path d="M0 0C6-24 14-38 22-50"/></g>
+    <g fill="#a07a5e"><ellipse cx="-20" cy="-54" rx="3" ry="6.5" transform="rotate(-20 -20 -54)"/><ellipse cx="3" cy="-60" rx="3" ry="6.5"/><ellipse cx="22" cy="-52" rx="3" ry="6.5" transform="rotate(25 22 -52)"/></g>
+  </g></symbol>
+  <symbol id="leaf" viewBox="0 0 60 120"><path d="M30 118C2 80 6 30 30 2C54 30 58 80 30 118Z" fill="#a7ad96" opacity=".7"/><path d="M30 118V10" stroke="#8d937c" stroke-width="1.2" fill="none"/></symbol>
+</defs></svg>
+
+<div id="petals" aria-hidden="true"></div>
+
+<button id="music-btn" class="music" aria-label="Play or pause music" title="Play our song"><span class="note">&#9835;</span></button>
+<audio id="song" loop preload="none">
+  <!-- PUT YOUR MP3 IN assets/music/ AND NAME IT song.mp3 (or change the name here) -->
+  <source src="assets/music/song.mp3" type="audio/mpeg">
+</audio>
+<div id="music-msg" class="music-msg" role="status"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="frame" aria-hidden="true"></div>
+  <div class="bouquet" aria-hidden="true">
+    <svg class="leaf l1"><use href="#leaf"/></svg>
+    <svg class="leaf l2"><use href="#leaf"/></svg>
+    <svg class="lily mid"><use href="#lily"/></svg>
+    <svg class="lily small"><use href="#lily"/></svg>
+    <svg class="lily big"><use href="#lily"/></svg>
+  </div>
+  <p class="script">A little letter from my heart</p>
+  <h1>I’m Sorry,<br>My Love.</h1>
+  <p class="sub">There are some things I should have said sooner&hellip;</p>
+  <a href="#letter" class="scroll-hint">Read my letter</a>
+</header>
+
+<main>
+
+<!-- ============ LETTER ============ -->
+<section id="letter" class="section">
+  <div class="paper letter" id="letter-paper">
+    <svg class="corner tl" aria-hidden="true"><use href="#lily"/></svg>
+    <svg class="corner br" aria-hidden="true"><use href="#lily"/></svg>
+    <button id="seal" class="seal" aria-label="Open the letter"><span>Open</span></button>
+    <div id="letter-body" class="letter-body">
+      <!-- EDIT THE LETTER HERE. Each <p> is one paragraph. -->
+      <p class="greet">My love,</p>
+      <p>I owe you an apology, and I don’t want to hide it behind pretty words.</p>
+      <p>I’m sorry I ignored you. I’m sorry I didn’t text you, and that I didn’t give you the attention you deserve. I’m sorry I saw your messages and didn’t reply. I understand that it made you feel unwanted, unimportant, and ignored. You never deserved to feel that way, especially from someone who loves you.</p>
+      <p>I don’t want to make excuses, and I won’t pretend that what I did was okay. It wasn’t.</p>
+      <p>What I want is to get better at showing you my love, not only saying it. Because I do love you, so much, more than I sometimes manage to express. You mean so much to me, and I never want you to question whether you are loved by me.</p>
+      <p>I’m truly sorry. Thank you for caring enough to be hurt, and for letting me try to do better.</p>
+      <p class="sign">Always yours,<br><span>Mate</span></p> <!-- CHANGE "Mate" -->
+    </div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><svg><use href="#lily"/></svg></div>
+
+<!-- ============ REMINDER ============ -->
+<section class="section reveal narrow">
+  <h2 class="title">A little reminder</h2>
+  <p class="center-text">You are loved. You are appreciated. You are important to me, on the quiet days and the busy ones, whether I say it out loud or not.</p>
+</section>
+
+<div class="orn" aria-hidden="true"><svg><use href="#lily"/></svg></div>
+
+<!-- ============ GALLERY ============ -->
+<section class="section reveal">
+  <h2 class="title">Our memories</h2>
+  <p class="lead">A few pages from our album</p>
+  <div class="album">
+    <!-- PHOTOS: put your pictures in assets/images/ and keep the names photo1.jpg, photo2.jpg ...
+         To ADD one: copy a whole <figure>...</figure> block, change the file name and the caption. -->
+    <figure class="polaroid"><img src="assets/images/photo1.jpg" alt="Us" loading="lazy"><figcaption></figcaption></figure>
+    <figure class="polaroid"><img src="assets/images/photo2.jpg" alt="Us" loading="lazy"><figcaption></figcaption></figure>
+    <figure class="polaroid"><img src="assets/images/photo3.jpg" alt="Us" loading="lazy"><figcaption></figcaption></figure>
+    <figure class="polaroid"><img src="assets/images/photo4.jpg" alt="Our hands" loading="lazy"><figcaption></figcaption></figure>
+    <figure class="polaroid"><img src="assets/images/photo5.jpg" alt="Us" loading="lazy"><figcaption></figcaption></figure>
+    <figure class="polaroid"><img src="assets/images/photo6.jpg" alt="Us" loading="lazy"><figcaption></figcaption></figure>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><svg><use href="#lily"/></svg></div>
+
+<!-- ============ THINGS I LOVE ============ -->
+<section class="section reveal">
+  <h2 class="title">Things I love about you</h2>
+  <ul class="notes">
+    <!-- EDIT / ADD / REMOVE <li> lines. Make them yours. -->
+    <li>The way you laugh when you think nobody is watching.</li>
+    <li>How much you care, even when you’re hurt.</li>
+    <li>Your face when you’re being silly.</li>
+    <li>How safe I feel next to you.</li>
+    <li>Your hand in mine.</li>
+    <li>That you make ordinary days feel like something.</li>
+  </ul>
+</section>
+
+<div class="orn" aria-hidden="true"><svg><use href="#lily"/></svg></div>
+
+<!-- ============ PROMISE ============ -->
+<section class="section reveal narrow">
+  <div class="paper promise">
+    <h2 class="title">One thing I promise</h2>
+    <p>I will make a real effort. I’ll reply to your messages, give you my attention, and tell you when I’m busy so you’re never left in silence wondering.</p>
+    <p>You will never have to beg me for my time or my love.</p>
+    <p class="script big-script">I love you.</p>
+  </div>
+</section>
+
+</main>
+
+<footer><svg class="mini" aria-hidden="true"><use href="#lily"/></svg><p>Made with love, for you.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
